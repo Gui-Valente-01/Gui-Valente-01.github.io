@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guilherme Valente — Desenvolvedor Full Stack</title>
+<meta name="description" content="Desenvolvedor full stack em Apucarana-PR. Construo sistemas de gestão que entram em produção: PHP, Laravel, Vue, TypeScript e Next.js.">
+<meta name="author" content="Guilherme Valente">
+<meta property="og:title" content="Guilherme Valente — Desenvolvedor Full Stack">
+<meta property="og:description" content="8 sistemas construídos do banco ao deploy. PHP, Laravel, Vue, TypeScript.">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>document.documentElement.className+=" js";</script>
+<style>
+:root{
+  --void:#EDF1F5; --surface:#FFFFFF; --surface-2:#E4EAF0; --surface-3:#D9E1E9;
+  --line:#CBD7E1; --line-2:#A6B8C7;
+  --text:#08111A; --text-2:#41556A; --text-3:#6C8598;
+  --amber:#B4530A; --amber-ink:#8A3F06; --amber-bg:#FAE9D9;
+  --cyan:#0B7264; --cyan-bg:#D3EDE8;
+  --shadow:0 1px 2px rgba(8,17,26,.06), 0 8px 24px -12px rgba(8,17,26,.18);
+  --display:"Segoe UI Variable Display",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --body:"Segoe UI Variable Text",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,Menlo,monospace;
+  --btn-ink:#FFFFFF;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --void:#070C13; --surface:#0E1620; --surface-2:#15202C; --surface-3:#1B2836;
+    --line:#213040; --line-2:#33475B;
+    --text:#E9F0F6; --text-2:#A2B5C6; --text-3:#6F8698;
+    --amber:#FF9142; --amber-ink:#FFB577; --amber-bg:#2B1A0B;
+    --cyan:#4FE3C8; --cyan-bg:#0A2721;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 30px -14px rgba(0,0,0,.8);
+    --btn-ink:#1A0C02;
+  }
+}
+:root[data-theme="dark"]{
+  --void:#070C13; --surface:#0E1620; --surface-2:#15202C; --surface-3:#1B2836;
+  --line:#213040; --line-2:#33475B;
+  --text:#E9F0F6; --text-2:#A2B5C6; --text-3:#6F8698;
+  --amber:#FF9142; --amber-ink:#FFB577; --amber-bg:#2B1A0B;
+  --cyan:#4FE3C8; --cyan-bg:#0A2721;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 30px -14px rgba(0,0,0,.8);
+  --btn-ink:#1A0C02;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--void); color:var(--text); font-family:var(--body);
+  font-size:16px; line-height:1.62; -webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px; margin:0 auto; padding:0 24px}
+p{margin:0}
+
+/* ---------- barra de status ---------- */
+.status{position:sticky; top:0; z-index:50; background:var(--surface);
+  border-bottom:1px solid var(--line); font-family:var(--mono); font-size:11px; letter-spacing:.06em}
+.status .wrap{display:flex; align-items:center; gap:18px; height:40px; overflow-x:auto; scrollbar-width:none}
+.status .wrap::-webkit-scrollbar{display:none}
+.status b{font-weight:400; color:var(--text-3); text-transform:uppercase; white-space:nowrap}
+.live{display:flex; align-items:center; gap:7px; color:var(--cyan); white-space:nowrap}
+.dot{width:6px; height:6px; border-radius:50%; background:var(--cyan); flex:none}
+@media (prefers-reduced-motion:no-preference){.dot{animation:pulse 2.4s ease-in-out infinite}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.grow{flex:1}
+.tema{background:none; border:1px solid var(--line); color:var(--text-2); font-family:var(--mono);
+  font-size:10px; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px;
+  border-radius:3px; cursor:pointer; white-space:nowrap}
+.tema:hover{border-color:var(--amber); color:var(--amber)}
+.tema:focus-visible{outline:2px solid var(--amber); outline-offset:2px}
+
+/* ---------- tipografia ---------- */
+.eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--text-3); margin:0}
+h1{font-family:var(--display); font-weight:700; letter-spacing:-.038em;
+  font-size:clamp(33px,5.4vw,60px); line-height:1.04; margin:16px 0 0; text-wrap:balance}
+h2{font-family:var(--display); font-weight:700; letter-spacing:-.026em;
+  font-size:clamp(23px,3.3vw,33px); line-height:1.13; margin:0; text-wrap:balance}
+h3{font-family:var(--display); font-weight:700; letter-spacing:-.018em; font-size:19px; margin:0}
+
+.secao{padding:78px 0 0}
+.cab{display:flex; flex-direction:column; gap:9px; margin-bottom:28px}
+.cab .linha{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap}
+.idx{font-family:var(--mono); font-size:12px; color:var(--amber); letter-spacing:.1em}
+.cab p{color:var(--text-2); max-width:64ch}
+
+/* ---------- hero ---------- */
+.hero{padding:62px 0 6px}
+.hero-grid{display:grid; grid-template-columns:1.35fr .95fr; gap:44px; align-items:end}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr; gap:32px; align-items:start}}
+.lead{font-size:18px; line-height:1.6; color:var(--text-2); max-width:56ch; margin:22px 0 0}
+.lead strong{color:var(--text); font-weight:600}
+.acoes{display:flex; gap:12px; margin-top:28px; flex-wrap:wrap}
+.btn{display:inline-flex; align-items:center; gap:9px; font-family:var(--mono); font-size:12px;
+  letter-spacing:.06em; text-transform:uppercase; padding:12px 20px; border-radius:4px;
+  text-decoration:none; border:1px solid transparent;
+  transition:transform .16s ease, border-color .16s ease, color .16s ease}
+.btn.primario{background:var(--amber); color:var(--btn-ink); font-weight:600}
+.btn.vazado{border-color:var(--line-2); color:var(--text-2)}
+.btn:hover{transform:translateY(-2px)}
+.btn.vazado:hover{border-color:var(--amber); color:var(--amber)}
+.btn:focus-visible{outline:2px solid var(--amber); outline-offset:3px}
+
+.painel{border:1px solid var(--line); background:var(--surface); border-radius:6px;
+  overflow:hidden; box-shadow:var(--shadow)}
+.painel .topo{display:flex; align-items:center; justify-content:space-between; padding:9px 14px;
+  border-bottom:1px solid var(--line); background:var(--surface-2); font-family:var(--mono);
+  font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--text-3)}
+.painel .grade{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line)}
+.cel{background:var(--surface); padding:16px 14px; display:flex; flex-direction:column; gap:3px}
+.cel b{font-family:var(--display); font-size:30px; font-weight:700; letter-spacing:-.03em;
+  line-height:1; font-variant-numeric:tabular-nums}
+.cel span{font-family:var(--mono); font-size:9.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--text-3)}
+.cel.destaque b{color:var(--amber)}
+
+/* ---------- grafico ---------- */
+.gr{border:1px solid var(--line); background:var(--surface); border-radius:6px; padding:22px 22px 16px}
+.gr-topo{display:flex; justify-content:space-between; align-items:baseline;
+  margin-bottom:22px; flex-wrap:wrap; gap:8px}
+.gr-topo strong{font-family:var(--display); font-size:15px; letter-spacing:-.015em}
+.gr-topo em{font-family:var(--mono); font-style:normal; font-size:11px;
+  color:var(--text-3); letter-spacing:.06em}
+.barras{display:grid; grid-template-columns:repeat(6,1fr); gap:12px; align-items:end; height:186px}
+.barra{display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:9px; height:100%}
+.haste{width:100%; border-radius:3px 3px 0 0; background:var(--surface-3);
+  border-top:2px solid var(--line-2); min-height:4px; height:0;
+  transition:height .9s cubic-bezier(.22,1,.36,1)}
+.barra.alta .haste{background:var(--amber-bg); border-top-color:var(--amber)}
+.val{font-family:var(--mono); font-size:12px; font-variant-numeric:tabular-nums;
+  color:var(--text-2); font-weight:600}
+.barra.alta .val{color:var(--amber)}
+.mes{font-family:var(--mono); font-size:10px; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--text-3)}
+.gr-rodape{margin-top:16px; padding-top:14px; border-top:1px solid var(--line);
+  font-size:13.5px; color:var(--text-2)}
+
+/* ---------- linha do tempo ---------- */
+.tl{display:flex; flex-direction:column; gap:1px; background:var(--line);
+  border:1px solid var(--line); border-radius:6px; overflow:hidden}
+.tl-item{background:var(--surface); padding:17px 22px; display:grid;
+  grid-template-columns:112px 1fr; gap:20px; align-items:start}
+@media (max-width:640px){.tl-item{grid-template-columns:1fr; gap:5px}}
+.quando{font-family:var(--mono); font-size:11px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--amber); padding-top:3px}
+.oque strong{font-family:var(--display); font-size:16px; letter-spacing:-.015em;
+  display:block; margin-bottom:2px}
+.oque span{font-size:14.5px; color:var(--text-2)}
+.tl-item.marco{background:var(--surface-2)}
+.tl-item.marco .quando{color:var(--cyan)}
+
+/* ---------- stack ---------- */
+.camadas{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1px;
+  background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden}
+.camada{background:var(--surface); padding:20px}
+.camada h4{font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--text-3); margin:0 0 13px; font-weight:400}
+.chips{display:flex; flex-wrap:wrap; gap:7px}
+.chip{font-family:var(--mono); font-size:11.5px; padding:5px 10px; border-radius:3px;
+  background:var(--surface-2); border:1px solid var(--line); color:var(--text-2)}
+.chip.foco{background:var(--amber-bg); border-color:var(--amber); color:var(--amber-ink); font-weight:600}
+.legenda{margin-top:16px; font-size:13.5px; color:var(--text-2);
+  display:flex; align-items:center; gap:9px; flex-wrap:wrap}
+.marca{display:inline-block; width:10px; height:10px; border-radius:2px;
+  background:var(--amber-bg); border:1px solid var(--amber); flex:none}
+
+/* ---------- projetos ---------- */
+.projetos{display:flex; flex-direction:column; gap:18px}
+.proj{border:1px solid var(--line); background:var(--surface); border-radius:6px;
+  overflow:hidden; box-shadow:var(--shadow)}
+.proj-topo{display:flex; align-items:flex-start; justify-content:space-between; gap:18px;
+  padding:20px 22px 0; flex-wrap:wrap}
+.proj-nome{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.selo{font-family:var(--mono); font-size:9.5px; letter-spacing:.09em; text-transform:uppercase;
+  padding:3px 8px; border-radius:3px; white-space:nowrap; border:1px solid transparent}
+.selo.no-ar{background:var(--cyan-bg); color:var(--cyan); border-color:var(--cyan)}
+.selo.codigo{background:var(--surface-2); color:var(--text-3); border-color:var(--line-2)}
+.selo.novo{background:var(--amber-bg); color:var(--amber-ink); border-color:var(--amber)}
+.proj-met{display:flex; gap:16px; font-family:var(--mono); font-size:11px;
+  color:var(--text-3); font-variant-numeric:tabular-nums; flex-wrap:wrap}
+.proj-met i{font-style:normal; color:var(--text-2); font-weight:600}
+.proj-corpo{padding:12px 22px 20px; display:flex; flex-direction:column; gap:16px}
+.proj-tag{font-size:15.5px; color:var(--text-2); max-width:72ch}
+.destaques{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1px;
+  background:var(--line); border:1px solid var(--line); border-radius:5px; overflow:hidden}
+.dest{background:var(--surface-2); padding:14px 16px; display:flex; flex-direction:column; gap:5px}
+.dest strong{font-family:var(--display); font-size:14px; letter-spacing:-.01em; line-height:1.3}
+.dest span{font-size:13px; line-height:1.5; color:var(--text-2)}
+.dest code{font-family:var(--mono); font-size:10.5px; color:var(--text-3);
+  word-break:break-all; display:block; margin-top:2px}
+.proj-links{display:flex; gap:10px; flex-wrap:wrap}
+.link{font-family:var(--mono); font-size:11px; letter-spacing:.05em; text-transform:uppercase;
+  padding:8px 14px; border:1px solid var(--line-2); border-radius:3px; color:var(--text-2);
+  text-decoration:none; transition:border-color .16s ease, color .16s ease}
+.link:hover{border-color:var(--amber); color:var(--amber)}
+.link:focus-visible{outline:2px solid var(--amber); outline-offset:2px}
+
+/* ---------- contato ---------- */
+.contato{margin-top:80px; padding:44px 0 90px; border-top:2px solid var(--text)}
+.contato h2{margin-bottom:12px}
+.contato p{color:var(--text-2); max-width:56ch}
+.canais{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1px;
+  background:var(--line); border:1px solid var(--line); border-radius:6px;
+  overflow:hidden; margin-top:28px}
+.canal{background:var(--surface); padding:18px 20px; display:flex; flex-direction:column;
+  gap:4px; text-decoration:none; transition:background .16s ease}
+.canal:hover{background:var(--surface-2)}
+.canal:focus-visible{outline:2px solid var(--amber); outline-offset:-2px}
+.canal em{font-family:var(--mono); font-style:normal; font-size:10px; letter-spacing:.11em;
+  text-transform:uppercase; color:var(--text-3)}
+.canal strong{font-family:var(--display); font-size:15.5px; letter-spacing:-.01em;
+  color:var(--text); word-break:break-word}
+.rodape{padding-top:26px; font-family:var(--mono); font-size:11px; color:var(--text-3);
+  display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
+
+/* ---------- revelacao ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js .rev{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease}
+  .js .rev.vis{opacity:1; transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="status">
+  <div class="wrap">
+    <span class="live"><span class="dot"></span>Disponível para vagas</span>
+    <b>Apucarana &middot; PR</b>
+    <span class="grow"></span>
+    <b>Foco atual: PHP &middot; Laravel &middot; Vue</b>
+    <button class="tema" id="tema" type="button">Tema</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Desenvolvedor Full Stack</p>
+      <h1>Construo sistemas de gestão que entram em produção.</h1>
+      <p class="lead">Sou o <strong>Guilherme Valente</strong>, de Apucarana. Em 18 meses programando,
+        entreguei <strong>8 sistemas completos</strong> — do modelo do banco ao deploy — para confecção,
+        escola, escritório de advocacia, e-commerce e eventos. Hoje meu trabalho está em
+        <strong>PHP, Laravel e Vue</strong>.</p>
+      <div class="acoes">
+        <a class="btn primario" href="#projetos">Ver os projetos</a>
+        <a class="btn vazado" href="https://github.com/Gui-Valente-01" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn vazado" href="mailto:gui.valente2105@gmail.com">Falar comigo</a>
+      </div>
+    </div>
+
+    <div class="painel">
+      <div class="topo"><span>Painel</span><span>ago 2026</span></div>
+      <div class="grade">
+        <div class="cel destaque"><b data-conta="264">0</b><span>commits</span></div>
+        <div class="cel"><b data-conta="8">0</b><span>sistemas</span></div>
+        <div class="cel"><b data-conta="18">0</b><span>meses de código</span></div>
+        <div class="cel"><b data-conta="61">0</b><span>testes automatizados</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="secao rev">
+  <div class="wrap">
+    <div class="cab">
+      <div class="linha"><span class="idx">01</span><h2>Ritmo de trabalho</h2></div>
+      <p>Commits por mês somando todos os repositórios. Não é um gráfico decorativo &mdash;
+         são os dados reais do meu <code style="font-family:var(--mono);font-size:.9em">git log</code>.</p>
+    </div>
+    <div class="gr">
+      <div class="gr-topo"><strong>Commits por mês</strong><em>mar &ndash; ago 2026</em></div>
+      <div class="barras">
+        <div class="barra"><span class="val">6</span><div class="haste" data-alt="7"></div><span class="mes">mar</span></div>
+        <div class="barra"><span class="val">7</span><div class="haste" data-alt="8"></div><span class="mes">abr</span></div>
+        <div class="barra alta"><span class="val">58</span><div class="haste" data-alt="66"></div><span class="mes">mai</span></div>
+        <div class="barra"><span class="val">41</span><div class="haste" data-alt="47"></div><span class="mes">jun</span></div>
+        <div class="barra alta"><span class="val">64</span><div class="haste" data-alt="73"></div><span class="mes">jul</span></div>
+        <div class="barra alta"><span class="val">88</span><div class="haste" data-alt="100"></div><span class="mes">ago</span></div>
+      </div>
+      <p class="gr-rodape">Agosto ainda não acabou quando este número foi medido (24/08) e já é o maior mês.
+         A curva vem subindo desde maio, quando comecei a construir produto de verdade em vez de exercício.</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao rev">
+  <div class="wrap">
+    <div class="cab">
+      <div class="linha"><span class="idx">02</span><h2>Como cheguei até aqui</h2></div>
+      <p>Comecei em fevereiro de 2025 com C na faculdade. Cada etapa abaixo tem data verificável
+         no arquivo ou no commit.</p>
+    </div>
+    <div class="tl">
+      <div class="tl-item">
+        <span class="quando">Fev 2025</span>
+        <span class="oque"><strong>Primeiras linhas, em C</strong>
+        <span>Exercícios de lógica na faculdade. O ponto zero.</span></span>
+      </div>
+      <div class="tl-item">
+        <span class="quando">Out 2025</span>
+        <span class="oque"><strong>Primeiro repositório</strong>
+        <span>Conta no GitHub criada e o hábito de versionar começa.</span></span>
+      </div>
+      <div class="tl-item">
+        <span class="quando">Mar 2026</span>
+        <span class="oque"><strong>Python e Node</strong>
+        <span>Saí do terminal e entro em aplicação web de verdade.</span></span>
+      </div>
+      <div class="tl-item marco">
+        <span class="quando">Mai 2026</span>
+        <span class="oque"><strong>Primeiro SaaS: Eventify AI</strong>
+        <span>Integro pagamento e IA num produto que cobra do cliente. 58 commits no mês.</span></span>
+      </div>
+      <div class="tl-item">
+        <span class="quando">Jun &ndash; Jul 2026</span>
+        <span class="oque"><strong>Três sistemas em paralelo</strong>
+        <span>ConfecControl, CaseFlow e Gestão Escolar. Multi-tenant, RLS e testes entram na rotina.</span></span>
+      </div>
+      <div class="tl-item marco">
+        <span class="quando">Ago 2026</span>
+        <span class="oque"><strong>Migração para PHP, Laravel e Vue</strong>
+        <span>Kanban FAP: Laravel 12 e Vue 3, com 61 testes de backend. É onde estou agora.</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao rev">
+  <div class="wrap">
+    <div class="cab">
+      <div class="linha"><span class="idx">03</span><h2>Tecnologias</h2></div>
+      <p>Tudo aqui aparece em código publicado, não em curso assistido.</p>
+    </div>
+    <div class="camadas">
+      <div class="camada">
+        <h4>Backend</h4>
+        <div class="chips">
+          <span class="chip foco">PHP 8.2</span><span class="chip foco">Laravel 12</span>
+          <span class="chip foco">Sanctum</span><span class="chip">Node.js</span>
+          <span class="chip">TypeScript</span><span class="chip">Next.js 16</span>
+        </div>
+      </div>
+      <div class="camada">
+        <h4>Frontend</h4>
+        <div class="chips">
+          <span class="chip foco">Vue 3</span><span class="chip foco">Pinia</span>
+          <span class="chip foco">Vue Router</span><span class="chip">React 19</span>
+          <span class="chip">Tailwind CSS 4</span><span class="chip">Vite</span>
+        </div>
+      </div>
+      <div class="camada">
+        <h4>Dados</h4>
+        <div class="chips">
+          <span class="chip foco">MySQL / MariaDB</span><span class="chip">PostgreSQL</span>
+          <span class="chip">Eloquent ORM</span><span class="chip">Prisma</span>
+          <span class="chip">Supabase</span><span class="chip">Row Level Security</span>
+        </div>
+      </div>
+      <div class="camada">
+        <h4>Qualidade e infraestrutura</h4>
+        <div class="chips">
+          <span class="chip foco">PHPUnit</span><span class="chip">Vitest</span>
+          <span class="chip">Playwright</span><span class="chip">GitHub Actions</span>
+          <span class="chip">Vercel</span><span class="chip">Cloudflare Workers</span>
+          <span class="chip">Sentry</span><span class="chip">Stripe</span>
+        </div>
+      </div>
+    </div>
+    <p class="legenda"><span class="marca"></span> Destacado: o que estou usando no dia a dia agora.</p>
+  </div>
+</section>
+
+<section class="secao rev" id="projetos">
+  <div class="wrap">
+    <div class="cab">
+      <div class="linha"><span class="idx">04</span><h2>Projetos</h2></div>
+      <p>Oito sistemas, do maior ao menor. Cada destaque técnico aponta o arquivo exato
+         onde ele está &mdash; pode conferir no código.</p>
+    </div>
+
+    <div class="projetos">
+
+      <article class="proj">
+        <div class="proj-topo">
+          <div class="proj-nome"><h3>Kanban FAP</h3>
+            <span class="selo novo">Foco atual</span><span class="selo codigo">Laravel + Vue</span></div>
+          <div class="proj-met"><span><i>9</i> commits</span><span><i>197</i> arquivos</span><span><i>61</i> testes</span></div>
+        </div>
+        <div class="proj-corpo">
+          <p class="proj-tag">Quadros Kanban compartilhados entre usuários, com API REST em Laravel e
+            SPA em Vue. Cards com responsável, prazo, etiquetas, checklists, comentários e histórico de ações.</p>
+          <div class="chips">
+            <span class="chip">Laravel 12</span><span class="chip">PHP 8.2</span><span class="chip">Sanctum 4</span>
+            <span class="chip">Vue 3</span><span class="chip">Pinia 3</span><span class="chip">Vite 6</span>
+            <span class="chip">MariaDB</span>
+          </div>
+          <div class="destaques">
+            <div class="dest"><strong>Mover card com transação e lock de linha</strong>
+              <span>Roda em <code>DB::transaction</code> com 3 tentativas e <code>lockForUpdate</code> no card
+                e nas duas listas, renumerando as posições. Duas requisições simultâneas não duplicam nem perdem card.</span>
+              <code>app/Services/CardPositioner.php</code></div>
+            <div class="dest"><strong>7 Policies com bloqueio em cascata</strong>
+              <span>40 chamadas de <code>authorize()</code> em 9 controllers. O <code>isWritable()</code> sobe
+                de Card para BoardList e Board, então arquivar o quadro congela tudo abaixo sem flag por registro.</span>
+              <code>app/Policies/CardPolicy.php</code></div>
+            <div class="dest"><strong>Arrastar e soltar escrito do zero</strong>
+              <span>Sem biblioteca. Pointer Events cobrindo mouse e toque no mesmo caminho, limiar de 5px para
+                não matar o clique, e auto-scroll em <code>requestAnimationFrame</code>.</span>
+              <code>resources/js/composables/useArrastarCards.js</code></div>
+          </div>
+          <div class="proj-links">
+            <a class="link" href="https://github.com/Gui-Valente-01/kanban-fap" target="_blank" rel="noopener">Código</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-topo">
+          <div class="proj-nome"><h3>ConfecControl</h3><span class="selo codigo">ERP multiempresa</span></div>
+          <div class="proj-met"><span><i>105</i> commits</span><span><i>280</i> arquivos</span><span><i>35</i> testes</span></div>
+        </div>
+        <div class="proj-corpo">
+          <p class="proj-tag">ERP web para confecções: do pedido ao chão de fábrica e ao financeiro,
+            com várias empresas no mesmo sistema e planos por funcionalidade.</p>
+          <div class="chips">
+            <span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">TypeScript</span>
+            <span class="chip">Prisma 6</span><span class="chip">PostgreSQL</span><span class="chip">Playwright</span>
+            <span class="chip">Sentry</span>
+          </div>
+          <div class="destaques">
+            <div class="dest"><strong>Recebimento idempotente em transação Serializable</strong>
+              <span>O maior risco de um financeiro é cobrar duas vezes. A baixa roda no nível de
+                isolamento mais forte do Postgres, com chave de idempotência no schema.</span>
+              <code>src/app/financeiro/actions.ts</code></div>
+            <div class="dest"><strong>Matriz de 27 capacidades no servidor</strong>
+              <span>Plano e cargo viram permissão checada no backend, não menu escondido no frontend.</span>
+              <code>src/lib/capabilities.ts</code></div>
+            <div class="dest"><strong>Anexo validado por magic bytes</strong>
+              <span>Confere os bytes iniciais do arquivo em vez de confiar na extensão, e guarda em bucket
+                privado com link assinado.</span>
+              <code>src/lib/upload-validation.ts</code></div>
+          </div>
+          <div class="proj-links">
+            <a class="link" href="https://github.com/Gui-Valente-01/ConfecControl" target="_blank" rel="noopener">Código</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-topo">
+          <div class="proj-nome"><h3>CaseFlow</h3>
+            <span class="selo no-ar">No ar</span><span class="selo codigo">SaaS jurídico</span></div>
+          <div class="proj-met"><span><i>50</i> commits</span><span><i>210</i> arquivos</span><span><i>26,7k</i> linhas</span></div>
+        </div>
+        <div class="proj-corpo">
+          <p class="proj-tag">Gestão de processos para escritórios de advocacia, com portal próprio
+            onde o cliente acompanha o andamento do caso dele.</p>
+          <div class="chips">
+            <span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">Supabase</span>
+            <span class="chip">PostgreSQL + RLS</span><span class="chip">Stripe</span><span class="chip">Sentry</span>
+            <span class="chip">GitHub Actions</span>
+          </div>
+          <div class="destaques">
+            <div class="dest"><strong>Integração com o DataJud do CNJ</strong>
+              <span>Consome a API pública de processos do Conselho Nacional de Justiça, com mapeamento
+                dos tribunais brasileiros.</span>
+              <code>src/lib/datajud.ts</code></div>
+            <div class="dest"><strong>Sincronização de andamentos com dedup por hash</strong>
+              <span>Cron busca movimentações novas e usa hash para não duplicar o que já entrou.</span>
+              <code>src/lib/court-sync.ts</code></div>
+            <div class="dest"><strong>RLS multi-tenant com teste em SQL</strong>
+              <span>As políticas de isolamento entre escritórios têm um harness próprio que prova,
+                em SQL, que um escritório não lê dado do outro.</span>
+              <code>docs/rls-test-harness.sql</code></div>
+          </div>
+          <div class="proj-links">
+            <a class="link" href="https://case-flow-beta.vercel.app" target="_blank" rel="noopener">Ver funcionando</a>
+            <a class="link" href="https://github.com/Gui-Valente-01/CaseFlow" target="_blank" rel="noopener">Código</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-topo">
+          <div class="proj-nome"><h3>Eventify AI</h3>
+            <span class="selo no-ar">No ar</span><span class="selo codigo">IA + pagamento</span></div>
+          <div class="proj-met"><span><i>29</i> commits</span><span><i>167</i> arquivos</span><span><i>8</i> testes</span></div>
+        </div>
+        <div class="proj-corpo">
+          <p class="proj-tag">Gera o site de um evento por IA, do briefing ao link pago e publicado,
+            com confirmação de presença dos convidados.</p>
+          <div class="chips">
+            <span class="chip">Next.js 16</span><span class="chip">React 19</span><span class="chip">Google Gemini</span>
+            <span class="chip">Supabase</span><span class="chip">Stripe</span><span class="chip">Vitest</span>
+          </div>
+          <div class="destaques">
+            <div class="dest"><strong>Webhook do Stripe verificado à mão</strong>
+              <span>Sem SDK: assinatura HMAC conferida manualmente e proteção contra replay,
+                com teste automatizado cobrindo o caminho.</span>
+              <code>lib/stripeWebhook.ts</code></div>
+            <div class="dest"><strong>Pipeline de 9 agentes montando o prompt</strong>
+              <span>Cada agente cuida de uma parte do briefing e o orquestrador compila tudo
+                num prompt só antes de chamar o modelo.</span>
+              <code>lib/agents/orchestrator.ts</code></div>
+            <div class="dest"><strong>28 policies de RLS no banco</strong>
+              <span>Escrita pública do convidado só é liberada quando o evento está pago.
+                A regra de negócio mora no banco, não só na aplicação.</span>
+              <code>supabase/migrations/</code></div>
+          </div>
+          <div class="proj-links">
+            <a class="link" href="https://eventify-ai-sage.vercel.app" target="_blank" rel="noopener">Ver funcionando</a>
+            <a class="link" href="https://github.com/Gui-Valente-01/eventify-ai" target="_blank" rel="noopener">Código</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-topo">
+          <div class="proj-nome"><h3>Gestão Escolar</h3>
+            <span class="selo no-ar">No ar</span><span class="selo codigo">6 perfis de acesso</span></div>
+          <div class="proj-met"><span><i>20</i> commits</span><span><i>144</i> arquivos</span><span><i>24</i> modelos</span></div>
+        </div>
+        <div class="proj-corpo">
+          <p class="proj-tag">Notas, frequência, ocorrências e comunicação com a família num banco só.
+            Cada perfil &mdash; da direção ao responsável &mdash; vê apenas a sua área.</p>
+          <div class="chips">
+            <span class="chip">Next.js 14</span><span class="chip">Prisma 5</span><span class="chip">PostgreSQL</span>
+            <span class="chip">Zod</span><span class="chip">Recharts</span><span class="chip">Vitest</span>
+          </div>
+          <div class="destaques">
+            <div class="dest"><strong>Autorização em 3 camadas</strong>
+              <span>Rota, action e vinculo: lançar nota só grava depois de confirmar no banco que aquele
+                professor leciona aquela disciplina naquela turma.</span>
+              <code>src/services/teacher.service.ts</code></div>
+            <div class="dest"><strong>Gerador de PDF escrito byte a byte</strong>
+              <span>O boletim sai sem nenhuma biblioteca de PDF: objetos, stream de texto, páginação
+                e tabela xref montados à mão, a partir da leitura do formato.</span>
+              <code>src/lib/export.ts</code></div>
+            <div class="dest"><strong>N+1 medido e corrigido</strong>
+              <span>Um aggregate por turma virou uma consulta única com soma acumulada.
+                O motivo ficou registrado em comentário no próprio código.</span>
+              <code>src/services/teacher.service.ts</code></div>
+          </div>
+          <div class="proj-links">
+            <a class="link" href="https://gestao-escolar-three.vercel.app" target="_blank" rel="noopener">Ver funcionando</a>
+            <a class="link" href="https://github.com/Gui-Valente-01/Gestao-Escolar" target="_blank" rel="noopener">Código</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-topo">
+          <div class="proj-nome"><h3>El Roi</h3>
+            <span class="selo no-ar">No ar</span><span class="selo codigo">E-commerce</span></div>
+          <div class="proj-met"><span><i>13</i> commits</span><span><i>73</i> arquivos</span><span><i>4,5k</i> linhas</span></div>
+        </div>
+        <div class="proj-corpo">
+          <p class="proj-tag">Loja de streetwear com checkout Stripe, painel administrativo e
+            controle de estoque dando baixa automática na venda.</p>
+          <div class="chips">
+            <span class="chip">Next.js 14</span><span class="chip">TypeScript</span><span class="chip">Supabase</span>
+            <span class="chip">Stripe</span><span class="chip">Zustand</span><span class="chip">Zod</span>
+          </div>
+          <div class="destaques">
+            <div class="dest"><strong>Preços revalidados no servidor</strong>
+              <span>O valor que fecha a compra vem do banco, nunca do carrinho do navegador.</span>
+              <code>src/app/api/checkout/route.ts</code></div>
+            <div class="dest"><strong>Sessão admin assinada com HMAC-SHA256</strong>
+              <span>Feita com WebCrypto, sem biblioteca de sessão.</span>
+              <code>src/lib/admin-session.ts</code></div>
+            <div class="dest"><strong>Rollback do pedido quando o Stripe falha</strong>
+              <span>Se a sessão de pagamento não abre, o pedido não fica órfão no banco.</span>
+              <code>src/app/api/checkout/route.ts</code></div>
+          </div>
+          <div class="proj-links">
+            <a class="link" href="https://el-roi-orpin.vercel.app" target="_blank" rel="noopener">Ver funcionando</a>
+            <a class="link" href="https://github.com/Gui-Valente-01/El-Roi" target="_blank" rel="noopener">Código</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-topo">
+          <div class="proj-nome"><h3>EcoApuca</h3>
+            <span class="selo codigo">Edge computing</span></div>
+          <div class="proj-met"><span><i>7</i> commits</span><span><i>38</i> arquivos</span><span><i>CI</i> ativo</span></div>
+        </div>
+        <div class="proj-corpo">
+          <p class="proj-tag">Reciclagem com pontos para Apucarana: o cidadão acumula, o operador valida
+            e a gestão acompanha. Roda na borda, na rede da Cloudflare.</p>
+          <div class="chips">
+            <span class="chip">React 19</span><span class="chip">Vite 8</span><span class="chip">Cloudflare Workers</span>
+            <span class="chip">Drizzle ORM</span><span class="chip">GitHub Actions</span>
+          </div>
+          <div class="destaques">
+            <div class="dest"><strong>Um componente, dois alvos de build</strong>
+              <span>O mesmo React gera tanto a versão dinâmica no Worker quanto a estática do Pages.</span>
+              <code>vite.static.config.ts</code></div>
+            <div class="dest"><strong>Teste que sobe o Worker buildado</strong>
+              <span>Não testa função isolada: sobe o artefato real com bindings simulados
+                e confere o HTML que sai.</span>
+              <code>tests/rendered-html.test.mjs</code></div>
+            <div class="dest"><strong>Deploy automatizado</strong>
+              <span>Único projeto meu com integração contínua ligada de ponta a ponta.</span>
+              <code>.github/workflows/deploy.yml</code></div>
+          </div>
+          <div class="proj-links">
+            <a class="link" href="https://github.com/Gui-Valente-01/EcoApuca" target="_blank" rel="noopener">Código</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-topo">
+          <div class="proj-nome"><h3>Casamento</h3><span class="selo codigo">Sem servidor</span></div>
+          <div class="proj-met"><span><i>8</i> commits</span><span><i>12</i> arquivos</span><span><i>JS</i> puro</span></div>
+        </div>
+        <div class="proj-corpo">
+          <p class="proj-tag">Site de casamento com painel de edição próprio e confirmação de presença,
+            publicado sem nenhum servidor de aplicação.</p>
+          <div class="chips">
+            <span class="chip">JavaScript (ES6)</span><span class="chip">Supabase</span>
+            <span class="chip">PL/pgSQL</span><span class="chip">pgcrypto</span><span class="chip">GitHub Pages</span>
+          </div>
+          <div class="destaques">
+            <div class="dest"><strong>Acesso só por SECURITY DEFINER</strong>
+              <span>Sem policies abertas: o navegador não fala com a tabela, só com funções controladas.</span>
+              <code>supabase/migration.sql</code></div>
+            <div class="dest"><strong>Senha com bcrypt dentro do Postgres</strong>
+              <span>O hash é gerado e conferido no banco e nunca sai de lá.</span>
+              <code>supabase/migration.sql</code></div>
+            <div class="dest"><strong>Degradação para offline</strong>
+              <span>Tenta a nuvem, cai para localStorage e depois para o conteúdo padrão,
+                sem quebrar a página para o convidado.</span>
+              <code>assets/js/cloud.js</code></div>
+          </div>
+          <div class="proj-links">
+            <a class="link" href="https://github.com/Gui-Valente-01/Casamento" target="_blank" rel="noopener">Código</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="contato">
+  <div class="wrap">
+    <p class="eyebrow">Contato</p>
+    <h2>Vamos conversar</h2>
+    <p>Estou em Apucarana-PR e disponível para vaga de desenvolvedor.
+       Se algum projeto acima chamou atencao, me chama que eu explico as decisões técnicas por trás dele.</p>
+    <div class="canais">
+      <a class="canal" href="mailto:gui.valente2105@gmail.com">
+        <em>E-mail</em><strong>gui.valente2105@gmail.com</strong></a>
+      <a class="canal" href="https://linkedin.com/in/guivalente" target="_blank" rel="noopener">
+        <em>LinkedIn</em><strong>/in/guivalente</strong></a>
+      <a class="canal" href="https://github.com/Gui-Valente-01" target="_blank" rel="noopener">
+        <em>GitHub</em><strong>@Gui-Valente-01</strong></a>
+    </div>
+    <div class="rodape">
+      <span>Guilherme Valente &middot; Apucarana &middot; PR</span>
+      <span>Feito à mão, sem framework</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var raiz = document.documentElement;
+  var salvo = null;
+  try { salvo = localStorage.getItem('tema'); } catch(e){}
+  if (salvo) raiz.setAttribute('data-theme', salvo);
+
+  var botao = document.getElementById('tema');
+  if (botao) botao.addEventListener('click', function(){
+    var escuroAgora = raiz.getAttribute('data-theme') === 'dark' ||
+      (!raiz.getAttribute('data-theme') &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var novo = escuroAgora ? 'light' : 'dark';
+    raiz.setAttribute('data-theme', novo);
+    try { localStorage.setItem('tema', novo); } catch(e){}
+  });
+
+  var reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function crescerBarras(){
+    var hastes = document.querySelectorAll('.haste');
+    for (var i = 0; i < hastes.length; i++) {
+      (function(h, atraso){
+        setTimeout(function(){ h.style.height = h.getAttribute('data-alt') + '%'; },
+          reduzir ? 0 : atraso);
+      })(hastes[i], i * 90);
+    }
+  }
+
+  function contar(el){
+    var alvo = parseInt(el.getAttribute('data-conta'), 10);
+    if (reduzir) { el.textContent = alvo; return; }
+    var passos = 34, atual = 0;
+    var t = setInterval(function(){
+      atual++;
+      el.textContent = Math.round(alvo * (1 - Math.pow(1 - atual / passos, 3)));
+      if (atual >= passos) { el.textContent = alvo; clearInterval(t); }
+    }, 26);
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    crescerBarras();
+    document.querySelectorAll('[data-conta]').forEach(function(el){
+      el.textContent = el.getAttribute('data-conta'); });
+    document.querySelectorAll('.rev').forEach(function(el){ el.classList.add('vis'); });
+    return;
+  }
+
+  var obs = new IntersectionObserver(function(entradas){
+    entradas.forEach(function(e){
+      if (!e.isIntersecting) return;
+      e.target.classList.add('vis');
+      if (e.target.querySelector('.haste')) crescerBarras();
+      obs.unobserve(e.target);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.rev').forEach(function(el){ obs.observe(el); });
+
+  var obsNum = new IntersectionObserver(function(entradas){
+    entradas.forEach(function(e){
+      if (!e.isIntersecting) return;
+      contar(e.target);
+      obsNum.unobserve(e.target);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-conta]').forEach(function(el){ obsNum.observe(el); });
+  setTimeout(function(){
+    document.querySelectorAll(".rev:not(.vis)").forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 1.5) el.classList.add("vis");
+    });
+    var h0 = document.querySelector(".haste");
+    if (h0 && (!h0.style.height || h0.style.height === "0%")) crescerBarras();
+  }, 3000);
+})();
+</script>
+
+</body>
+</html>
